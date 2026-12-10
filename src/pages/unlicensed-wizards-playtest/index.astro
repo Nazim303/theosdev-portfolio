@@ -46,6 +46,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           aria-controls="playtest-guide"
         >Download <span aria-hidden="true">↓</span></a>
       </div>
+      <button class="access-open" type="button" data-open-access aria-haspopup="dialog" aria-controls="access-dialog">
+        Request a playtest invite <span aria-hidden="true">✦</span>
+      </button>
 
       <div class="key-note">
         <span aria-hidden="true">✿</span>
@@ -83,8 +86,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </form>
       </section>
 
-      <section class="access-section" aria-labelledby="access-title">
-        <p class="eyebrow">NEED AN ACTIVATION KEY?</p>
+      <dialog class="access-dialog" id="access-dialog" aria-labelledby="access-title">
+        <div class="access-dialog-header">
+          <p class="eyebrow">NEED AN ACTIVATION KEY?</p>
+          <button class="guide-close" type="button" data-close-access aria-label="Close invite request form">×</button>
+        </div>
         <h2 id="access-title">Request a playtest invite</h2>
         <p class="feedback-intro">Share a few details so I can plan playtest groups and send your personal activation code.</p>
         <div class="access-play-notes">
@@ -142,7 +148,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <button class="feedback-submit" type="submit">Request my invite <span aria-hidden="true">✦</span></button>
           <p class="feedback-status" data-access-status role="status" aria-live="polite"></p>
         </form>
-      </section>
+      </dialog>
 
       <p class="sign-off">Thanks for helping make a little magic. <span aria-hidden="true">♡</span></p>
     </section>
@@ -321,8 +327,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .feedback-status { min-height: 18px; margin: -5px 0 0; color: #4e6749; font-size: 12px; line-height: 1.5; }
   .feedback-status[data-state="error"] { color: #a55343; }
   .feedback-privacy { margin: -9px 0 0; color: #8a907c; font-size: 10px; line-height: 1.6; }
-  .access-section { margin-top: 40px; padding: 30px 0 0; border-top: 1px solid #e3e1cf; text-align: left; }
-  .access-section h2 { margin: 9px 0 7px; color: #4b5e43; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(24px, 5vw, 32px); }
+  .access-open { display: block; margin: 12px 0 0 auto; border: 0; border-radius: 999px; background: #68815c; color: #fffdf1; padding: 12px 18px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .access-open:hover { background: #4e6749; }
+  .access-dialog { width: min(680px, calc(100% - 28px)); max-height: 90vh; overflow: auto; margin: auto; padding: clamp(24px, 5vw, 38px); border: 2px solid #d5d9bb; border-radius: 25px; background: #fffdf1; color: var(--ink); box-shadow: 0 18px 70px rgba(48, 57, 39, .3); text-align: left; }
+  .access-dialog[open] { display: block; }
+  .access-dialog::backdrop { background: rgba(37, 45, 33, .62); backdrop-filter: blur(3px); }
+  .access-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .access-dialog h2 { margin: 16px 0 7px; color: #4b5e43; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(24px, 5vw, 32px); }
   .access-form { display: grid; gap: 16px; }
   .access-play-notes { display: grid; gap: 8px; margin: 0 0 5px; padding: 13px 15px; border: 1px solid #d5d9bb; border-radius: 12px; background: #f3f5e6; }
   .access-play-notes p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
@@ -398,6 +409,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .choice-options { flex-direction: column; gap: 9px; }
     .feedback-submit { width: 100%; }
     .playtest-guide { border-radius: 20px; }
+    .access-open { width: 100%; }
+    .access-dialog { border-radius: 20px; }
     .sparkle-one { left: 7%; }
     .cloud-one { right: 5%; }
   }
@@ -444,6 +457,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   const accessForm = document.querySelector<HTMLFormElement>('[data-access-form]');
   const accessStatus = document.querySelector<HTMLElement>('[data-access-status]');
+  const accessDialog = document.querySelector<HTMLDialogElement>('#access-dialog');
+  const accessOpenButton = document.querySelector<HTMLButtonElement>('[data-open-access]');
+
+  accessOpenButton?.addEventListener('click', () => accessDialog?.showModal());
+  accessDialog?.querySelectorAll<HTMLButtonElement>('[data-close-access]').forEach((button) => {
+    button.addEventListener('click', () => accessDialog.close());
+  });
 
   if (accessForm && accessStatus) {
     const startedAt = accessForm.elements.namedItem('startedAt');
