@@ -27,6 +27,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         the personal activation key shared with your invitation.
       </p>
 
+      <div class="playtest-info" role="note">
+        <strong>Before you play</strong>
+        <span>A personal activation code is required. To play with friends, have Steam open and signed in. The game asks separately about anonymous gameplay data; that choice is made in-game.</span>
+      </div>
+
       <div class="download-panel" aria-live="polite">
         <span class="download-icon" aria-hidden="true">☁</span>
         <div>
@@ -37,13 +42,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           class="download-cta"
           href="/downloads/unlicensed-wizards-playtest-b1-limited-20261210-080010.zip"
           download="UnlicensedWizards_Playtest_b1-limited-20261210-080010.zip"
+          aria-haspopup="dialog"
+          aria-controls="playtest-guide"
         >Download <span aria-hidden="true">↓</span></a>
       </div>
 
       <div class="key-note">
         <span aria-hidden="true">✿</span>
-        <p>Your personal game activation key is handled by the game itself. This page does not create, store, or validate keys.</p>
+        <p>The playtest activates with a personal code sent to invited testers. Keep Steam open and signed in when you want to play with friends.</p>
       </div>
+      <p class="data-note">At startup, the game asks whether to share anonymous gameplay data. This telemetry contains gameplay data only and does not access personal information. Your choice in the game is the one that applies.</p>
 
       <section class="feedback-section" aria-labelledby="feedback-title">
         <p class="eyebrow">SEND A LITTLE NOTE</p>
@@ -79,6 +87,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <p class="eyebrow">NEED AN ACTIVATION KEY?</p>
         <h2 id="access-title">Request a playtest invite</h2>
         <p class="feedback-intro">Share a few details so I can plan playtest groups and send your personal activation code.</p>
+        <div class="access-play-notes">
+          <p><strong>Playing together:</strong> Steam needs to be open and signed in for multiplayer with friends.</p>
+          <p><strong>Anonymous data:</strong> the game asks for permission at startup. This form only asks what you expect to choose; it does not change the in-game setting. If enabled, only anonymous gameplay data is shared, with no access to personal information.</p>
+        </div>
         <form class="access-form" data-access-form>
           <div class="feedback-fields">
             <div class="feedback-field">
@@ -137,6 +149,35 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <p class="page-footnote">PRIVATE PLAYTEST · PLEASE KEEP THIS LINK WITH YOUR INVITATION</p>
   </div>
+
+  <dialog class="playtest-guide" id="playtest-guide" aria-labelledby="guide-title">
+    <div class="guide-header">
+      <p class="eyebrow">UNLICENSEDWIZARDS / PLAYTEST GUIDE</p>
+      <button class="guide-close" type="button" data-close-guide aria-label="Close playtest guide">×</button>
+    </div>
+    <h2 id="guide-title">Before the kitchen gets chaotic</h2>
+    <p class="guide-intro">Your download is starting. Here are the important details for this playtest:</p>
+    <div class="guide-details">
+      <article>
+        <span>01</span>
+        <div><h3>Personal activation code</h3><p>This limited playtest requires a personal code. Request an invite on this page; the code is sent to the email address you provide.</p></div>
+      </article>
+      <article>
+        <span>02</span>
+        <div><h3>Playing with friends</h3><p>The game uses Steam for multiplayer. Have the Steam client open and signed in before playing with friends.</p></div>
+      </article>
+      <article>
+        <span>03</span>
+        <div><h3>Anonymous gameplay data</h3><p>At startup, the game asks whether you agree to share anonymous gameplay data. If you agree, only anonymous gameplay data is shared; the game does not access your personal information. The choice you make in-game controls this.</p></div>
+      </article>
+      <article>
+        <span>04</span>
+        <div><h3>Extract before launching</h3><p>When the ZIP finishes downloading, extract its contents before launching the playtest.</p></div>
+      </article>
+    </div>
+    <p class="guide-note">The data-sharing answer in the invite form is only for planning playtest groups and does not grant permission or change the game’s setting.</p>
+    <button class="guide-done" type="button" data-close-guide>Got it — let’s play</button>
+  </dialog>
 </BaseLayout>
 
 <style>
@@ -211,6 +252,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     font-size: 14px;
     line-height: 1.8;
   }
+  .playtest-info { display: grid; gap: 5px; margin: 22px 0 0; padding: 13px 15px; border-left: 3px solid #b17448; background: #f7f0dc; text-align: left; }
+  .playtest-info strong { color: #596c4d; font-size: 11px; }
+  .playtest-info span, .data-note { color: var(--muted); font-size: 10px; line-height: 1.65; }
   .download-panel {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -258,6 +302,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
   .key-note > span { color: #b17448; font-size: 18px; }
   .key-note p { margin: 0; font-size: 11px; line-height: 1.7; }
+  .data-note { margin: 10px auto 0; max-width: 500px; text-align: left; }
   .feedback-section { margin-top: 40px; padding-top: 30px; border-top: 1px solid #e3e1cf; text-align: left; }
   .feedback-section h2 { margin: 9px 0 7px; color: #4b5e43; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(24px, 5vw, 32px); }
   .feedback-intro { margin: 0 0 20px; color: var(--muted); font-size: 12px; line-height: 1.7; }
@@ -279,6 +324,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .access-section { margin-top: 40px; padding: 30px 0 0; border-top: 1px solid #e3e1cf; text-align: left; }
   .access-section h2 { margin: 9px 0 7px; color: #4b5e43; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(24px, 5vw, 32px); }
   .access-form { display: grid; gap: 16px; }
+  .access-play-notes { display: grid; gap: 8px; margin: 0 0 5px; padding: 13px 15px; border: 1px solid #d5d9bb; border-radius: 12px; background: #f3f5e6; }
+  .access-play-notes p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+  .access-play-notes strong { color: #58664f; }
   .data-sharing-choice { margin: 0; padding: 14px; border: 1px solid #d5d9bb; border-radius: 12px; }
   .data-sharing-choice legend { padding: 0 5px; color: #58664f; font-size: 11px; font-weight: 700; }
   .data-sharing-choice > p { margin: 0 0 12px; color: #78816c; font-size: 10px; line-height: 1.55; }
@@ -286,6 +334,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .choice-options label { display: flex; align-items: center; gap: 6px; color: #58664f; font-size: 11px; }
   .privacy-consent { display: flex; align-items: flex-start; gap: 9px; color: #78816c; font-size: 10px; line-height: 1.6; }
   .privacy-consent input { margin-top: 2px; accent-color: #68815c; }
+  .playtest-guide { width: min(620px, calc(100% - 28px)); max-height: min(88vh, 760px); overflow: auto; padding: clamp(23px, 5vw, 38px); border: 2px solid #d5d9bb; border-radius: 25px; background: #fffdf1; color: var(--ink); box-shadow: 0 18px 70px rgba(48, 57, 39, .3); }
+  .playtest-guide::backdrop { background: rgba(37, 45, 33, .62); backdrop-filter: blur(3px); }
+  .guide-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .guide-close { width: 35px; height: 35px; border: 0; border-radius: 50%; background: #e7edcf; color: #4e6749; font-size: 23px; cursor: pointer; }
+  .playtest-guide h2 { margin: 16px 0 8px; color: #4b5e43; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(25px, 5vw, 34px); }
+  .guide-intro { margin: 0 0 17px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .guide-details { display: grid; gap: 10px; }
+  .guide-details article { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 13px; border: 1px solid #e1e4d0; border-radius: 13px; background: #f8f8ed; }
+  .guide-details article > span { color: #b17448; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; }
+  .guide-details h3 { margin: 0 0 4px; color: #4f6148; font-size: 12px; }
+  .guide-details p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+  .guide-note { margin: 14px 0; padding: 11px 13px; border-left: 3px solid #b17448; color: var(--muted); background: #f7f0dc; font-size: 10px; line-height: 1.65; }
+  .guide-done { width: 100%; border: 0; border-radius: 999px; background: #68815c; color: #fffdf1; padding: 13px 18px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .guide-done:hover { background: #4e6749; }
   .sign-off {
     margin: 28px 0 0;
     color: #78816c;
@@ -335,6 +397,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .feedback-fields { grid-template-columns: 1fr; }
     .choice-options { flex-direction: column; gap: 9px; }
     .feedback-submit { width: 100%; }
+    .playtest-guide { border-radius: 20px; }
     .sparkle-one { left: 7%; }
     .cloud-one { right: 5%; }
   }
@@ -416,4 +479,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
     });
   }
+
+  const guide = document.querySelector<HTMLDialogElement>('#playtest-guide');
+  const downloadLink = document.querySelector<HTMLAnchorElement>('.download-cta');
+
+  downloadLink?.addEventListener('click', () => {
+    window.setTimeout(() => {
+      if (guide && !guide.open) guide.showModal();
+    }, 0);
+  });
+
+  guide?.querySelectorAll<HTMLButtonElement>('[data-close-guide]').forEach((button) => {
+    button.addEventListener('click', () => guide.close());
+  });
 </script>
