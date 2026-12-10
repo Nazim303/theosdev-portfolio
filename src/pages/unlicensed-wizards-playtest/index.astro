@@ -1,0 +1,312 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="UnlicensedWizards — Playtest"
+  description="Private playtest cabin for UnlicensedWizards."
+  lang="en"
+  noIndex
+>
+  <div class="wizard-playtest">
+    <div class="sky-decoration" aria-hidden="true">
+      <span class="sparkle sparkle-one">✦</span>
+      <span class="sparkle sparkle-two">✧</span>
+      <span class="cloud cloud-one"></span>
+      <span class="cloud cloud-two"></span>
+    </div>
+
+    <section class="playtest-card" aria-labelledby="playtest-title">
+      <div class="little-mark" aria-hidden="true">✦</div>
+      <p class="eyebrow">A LITTLE PLAYTEST POSTCARD</p>
+      <h1 id="playtest-title">Unlicensed<br /><span>Wizards</span></h1>
+      <p class="welcome">Welcome, tester!</p>
+      <p class="intro">
+        Your cozy corner for the UnlicensedWizards playtest. Download the current build below, then
+        use the personal activation key shared with your invitation.
+      </p>
+
+      <div class="download-panel" aria-live="polite">
+        <span class="download-icon" aria-hidden="true">☁</span>
+        <div>
+          <strong>UnlicensedWizards Playtest — Build 1</strong>
+          <p>Download the ZIP and extract it before launching the playtest.</p>
+        </div>
+        <a
+          class="download-cta"
+          href="/downloads/unlicensed-wizards-playtest-b1-20261210-055105.zip"
+          download="UnlicensedWizards_Playtest_b1-20261210-055105.zip"
+        >Download <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="key-note">
+        <span aria-hidden="true">✿</span>
+        <p>Your personal game activation key is handled by the game itself. This page does not create, store, or validate keys.</p>
+      </div>
+
+      <section class="feedback-section" aria-labelledby="feedback-title">
+        <p class="eyebrow">SEND A LITTLE NOTE</p>
+        <h2 id="feedback-title">How was your adventure?</h2>
+        <p class="feedback-intro">Tell me what felt magical, confusing, or in need of a little polish. Your note will be sent straight to my inbox.</p>
+        <form class="feedback-form" data-feedback-form>
+          <div class="feedback-fields">
+            <div class="feedback-field">
+              <label for="feedback-name">Your name <span>(optional)</span></label>
+              <input id="feedback-name" name="name" type="text" maxlength="100" autocomplete="name" />
+            </div>
+            <div class="feedback-field">
+              <label for="feedback-email">Email <span>(optional, if you’d like a reply)</span></label>
+              <input id="feedback-email" name="email" type="email" maxlength="254" autocomplete="email" />
+            </div>
+          </div>
+          <div class="feedback-field">
+            <label for="feedback-message">Your feedback</label>
+            <textarea id="feedback-message" name="message" rows="5" minlength="10" maxlength="5000" required></textarea>
+          </div>
+          <div class="feedback-trap" aria-hidden="true">
+            <label for="feedback-website">Leave this field empty</label>
+            <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="startedAt" value="0" />
+          <button class="feedback-submit" type="submit">Send feedback <span aria-hidden="true">✦</span></button>
+          <p class="feedback-status" data-feedback-status role="status" aria-live="polite"></p>
+          <p class="feedback-privacy">Your feedback is emailed to the developer. Your email address is only included if you choose to provide it.</p>
+        </form>
+      </section>
+
+      <p class="sign-off">Thanks for helping make a little magic. <span aria-hidden="true">♡</span></p>
+    </section>
+
+    <p class="page-footnote">PRIVATE PLAYTEST · PLEASE KEEP THIS LINK WITH YOUR INVITATION</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .wizard-playtest {
+    --ink: #3e4938;
+    --muted: #78816c;
+    --leaf: #68815c;
+    --leaf-dark: #4e6749;
+    position: relative;
+    min-height: calc(100vh - 150px);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 72px 22px 42px;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 14% 20%, rgba(255,255,255,.82), transparent 28%),
+      radial-gradient(ellipse at 90% 78%, rgba(249,202,141,.35), transparent 27%),
+      #f5efd9;
+    font-family: var(--font-body, inherit);
+  }
+  .playtest-card {
+    position: relative;
+    z-index: 1;
+    width: min(660px, 100%);
+    padding: clamp(30px, 7vw, 66px);
+    border: 2px solid #d5d9bb;
+    border-radius: 30px 30px 26px 26px;
+    background: rgba(255, 253, 241, .94);
+    box-shadow: 0 12px 0 #e4dfc7, 0 24px 60px rgba(89, 92, 63, .13);
+    text-align: center;
+  }
+  .little-mark {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    border-radius: 21px 18px 22px 16px;
+    background: #e7edcf;
+    color: var(--leaf);
+    font-size: 30px;
+    transform: rotate(-7deg);
+  }
+  .eyebrow {
+    margin: 0;
+    color: var(--leaf);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .16em;
+  }
+  h1 {
+    margin: 18px 0 8px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(48px, 10vw, 82px);
+    font-weight: 700;
+    letter-spacing: -.07em;
+    line-height: .88;
+  }
+  h1 span { color: var(--leaf); }
+  .welcome {
+    margin: 22px 0 8px;
+    color: #b17448;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 21px;
+    font-style: italic;
+  }
+  .intro {
+    max-width: 440px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .download-panel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 18px;
+    border: 1px dashed #c3cba6;
+    border-radius: 18px;
+    background: #f3f5e6;
+    text-align: left;
+  }
+  .download-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #e1e9ce;
+    color: var(--leaf);
+    font-size: 25px;
+  }
+  .download-panel strong { color: #4f6148; font-size: 13px; }
+  .download-panel p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .download-cta {
+    padding: 7px 9px;
+    border-radius: 999px;
+    background: #68815c;
+    color: #fffdf1;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .download-cta:hover { background: #4e6749; }
+  .key-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 22px auto 0;
+    max-width: 450px;
+    color: var(--muted);
+    text-align: left;
+  }
+  .key-note > span { color: #b17448; font-size: 18px; }
+  .key-note p { margin: 0; font-size: 11px; line-height: 1.7; }
+  .feedback-section { margin-top: 40px; padding-top: 30px; border-top: 1px solid #e3e1cf; text-align: left; }
+  .feedback-section h2 { margin: 9px 0 7px; color: #4b5e43; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(24px, 5vw, 32px); }
+  .feedback-intro { margin: 0 0 20px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .feedback-form { display: grid; gap: 16px; }
+  .feedback-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .feedback-field { display: grid; gap: 7px; }
+  .feedback-field label { color: #58664f; font-size: 10px; font-weight: 700; }
+  .feedback-field label span { color: #909681; font-weight: 400; }
+  .feedback-field input, .feedback-field textarea { width: 100%; border: 1px solid #d5d9bb; border-radius: 10px; background: #fffef8; color: var(--ink); padding: 11px 12px; font: inherit; font-size: 12px; }
+  .feedback-field textarea { min-height: 112px; resize: vertical; line-height: 1.65; }
+  .feedback-field input:focus, .feedback-field textarea:focus { outline: 2px solid #9cad7b; outline-offset: 2px; }
+  .feedback-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .feedback-submit { justify-self: start; border: 0; border-radius: 999px; background: #68815c; color: #fffdf1; padding: 12px 19px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .feedback-submit:hover { background: #4e6749; }
+  .feedback-submit:disabled { cursor: wait; opacity: .65; }
+  .feedback-status { min-height: 18px; margin: -5px 0 0; color: #4e6749; font-size: 12px; line-height: 1.5; }
+  .feedback-status[data-state="error"] { color: #a55343; }
+  .feedback-privacy { margin: -9px 0 0; color: #8a907c; font-size: 10px; line-height: 1.6; }
+  .sign-off {
+    margin: 28px 0 0;
+    color: #78816c;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    font-style: italic;
+  }
+  .sign-off span { color: #c47d68; }
+  .page-footnote {
+    position: absolute;
+    bottom: 17px;
+    z-index: 1;
+    margin: 0;
+    color: #8d9078;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-align: center;
+  }
+  .sky-decoration { position: absolute; inset: 0; pointer-events: none; }
+  .sparkle { position: absolute; color: #c4a66e; }
+  .sparkle-one { top: 17%; left: 17%; font-size: 25px; }
+  .sparkle-two { right: 16%; bottom: 20%; font-size: 34px; }
+  .cloud {
+    position: absolute;
+    width: 90px;
+    height: 27px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.68);
+  }
+  .cloud::before, .cloud::after {
+    position: absolute;
+    bottom: 5px;
+    border-radius: 50%;
+    background: inherit;
+    content: "";
+  }
+  .cloud::before { left: 15px; width: 34px; height: 34px; }
+  .cloud::after { right: 13px; width: 27px; height: 27px; }
+  .cloud-one { top: 18%; right: 22%; transform: scale(.8); }
+  .cloud-two { left: 13%; bottom: 17%; transform: scale(.55); }
+  @media (max-width: 560px) {
+    .wizard-playtest { min-height: calc(100vh - 120px); padding: 50px 16px; }
+    .playtest-card { border-radius: 24px; }
+    .download-panel { grid-template-columns: auto minmax(0, 1fr); }
+    .download-cta { grid-column: 2; justify-self: start; }
+    .feedback-fields { grid-template-columns: 1fr; }
+    .feedback-submit { width: 100%; }
+    .sparkle-one { left: 7%; }
+    .cloud-one { right: 5%; }
+  }
+</style>
+
+<script>
+  const feedbackForm = document.querySelector<HTMLFormElement>('[data-feedback-form]');
+  const feedbackStatus = document.querySelector<HTMLElement>('[data-feedback-status]');
+
+  if (feedbackForm && feedbackStatus) {
+    const startedAt = feedbackForm.elements.namedItem('startedAt');
+    if (startedAt instanceof HTMLInputElement) startedAt.value = String(Date.now());
+
+    feedbackForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submit = feedbackForm.querySelector<HTMLButtonElement>('.feedback-submit');
+      if (!submit) return;
+
+      submit.disabled = true;
+      feedbackStatus.dataset.state = '';
+      feedbackStatus.textContent = 'Sending your note…';
+
+      try {
+        const formData = new FormData(feedbackForm);
+        const response = await fetch('/api/unlicensed-wizards-feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(formData.entries()))
+        });
+
+        if (!response.ok) throw new Error('Feedback could not be sent.');
+        feedbackForm.reset();
+        const resetStartedAt = feedbackForm.elements.namedItem('startedAt');
+        if (resetStartedAt instanceof HTMLInputElement) resetStartedAt.value = String(Date.now());
+        feedbackStatus.textContent = 'Thank you! Your feedback has been sent.';
+      } catch {
+        feedbackStatus.dataset.state = 'error';
+        feedbackStatus.textContent = 'We could not send your note right now. Please try again in a little while.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+</script>
