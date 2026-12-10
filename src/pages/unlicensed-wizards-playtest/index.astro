@@ -30,13 +30,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="download-panel" aria-live="polite">
         <span class="download-icon" aria-hidden="true">☁</span>
         <div>
-          <strong>Updated playtest build — Build 1</strong>
-          <p>Freshly updated to address major issues. Download the ZIP and extract it before launching.</p>
+          <strong>Updated limited playtest build</strong>
+          <p>Download the latest limited build ZIP and extract it before launching.</p>
         </div>
         <a
           class="download-cta"
-          href="/downloads/unlicensed-wizards-playtest-b1-20261210-062603.zip"
-          download="UnlicensedWizards_Playtest_b1-20261210-062603.zip"
+          href="/downloads/unlicensed-wizards-playtest-b1-limited-20261210-080010.zip"
+          download="UnlicensedWizards_Playtest_b1-limited-20261210-080010.zip"
         >Download <span aria-hidden="true">↓</span></a>
       </div>
 
@@ -72,6 +72,63 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <button class="feedback-submit" type="submit">Send feedback <span aria-hidden="true">✦</span></button>
           <p class="feedback-status" data-feedback-status role="status" aria-live="polite"></p>
           <p class="feedback-privacy">Your feedback is emailed to the developer. Your email address is only included if you choose to provide it.</p>
+        </form>
+      </section>
+
+      <section class="access-section" aria-labelledby="access-title">
+        <p class="eyebrow">NEED AN ACTIVATION KEY?</p>
+        <h2 id="access-title">Request a playtest invite</h2>
+        <p class="feedback-intro">Share a few details so I can plan playtest groups and send your personal activation code.</p>
+        <form class="access-form" data-access-form>
+          <div class="feedback-fields">
+            <div class="feedback-field">
+              <label for="access-nickname">Your in-game nickname</label>
+              <input id="access-nickname" name="nickname" type="text" maxlength="80" autocomplete="nickname" required />
+            </div>
+            <div class="feedback-field">
+              <label for="access-age">Your age</label>
+              <input id="access-age" name="age" type="number" min="1" max="120" step="1" required />
+            </div>
+          </div>
+          <div class="feedback-field">
+            <label for="access-email">Email for your activation code</label>
+            <input id="access-email" name="email" type="email" maxlength="254" autocomplete="email" required />
+          </div>
+          <fieldset class="data-sharing-choice">
+            <legend>When asked in-game, do you expect to allow anonymous gameplay data?</legend>
+            <p>This answer is for playtest planning only. It does not change the game or your in-game choice.</p>
+            <div class="choice-options">
+              <label><input type="radio" name="dataSharing" value="yes" required /> Yes</label>
+              <label><input type="radio" name="dataSharing" value="no" /> No</label>
+              <label><input type="radio" name="dataSharing" value="unsure" /> Not sure yet</label>
+            </div>
+          </fieldset>
+          <div class="feedback-field">
+            <label for="access-availability">When are you available to play? Include your time zone.</label>
+            <textarea id="access-availability" name="availability" rows="3" minlength="3" maxlength="1000" placeholder="For example: weekdays 18:00–21:00, Türkiye time" required></textarea>
+          </div>
+          <div class="feedback-fields">
+            <div class="feedback-field">
+              <label for="access-party-size">Preferred group size, including you</label>
+              <input id="access-party-size" name="partySize" type="number" min="1" max="20" step="1" value="1" required />
+            </div>
+            <div class="feedback-field">
+              <label for="access-friends">Friends’ in-game nicknames <span>(optional)</span></label>
+              <input id="access-friends" name="friendNicknames" type="text" maxlength="500" />
+            </div>
+          </div>
+          <div class="feedback-trap" aria-hidden="true">
+            <label for="access-website">Leave this field empty</label>
+            <input id="access-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="type" value="access-request" />
+          <input type="hidden" name="startedAt" value="0" />
+          <label class="privacy-consent">
+            <input name="privacyConsent" type="checkbox" value="yes" required />
+            <span>I agree that these details will be sent to the developer by email (through its email provider) and used to review my playtest request and contact me about an activation code.</span>
+          </label>
+          <button class="feedback-submit" type="submit">Request my invite <span aria-hidden="true">✦</span></button>
+          <p class="feedback-status" data-access-status role="status" aria-live="polite"></p>
         </form>
       </section>
 
@@ -219,6 +276,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .feedback-status { min-height: 18px; margin: -5px 0 0; color: #4e6749; font-size: 12px; line-height: 1.5; }
   .feedback-status[data-state="error"] { color: #a55343; }
   .feedback-privacy { margin: -9px 0 0; color: #8a907c; font-size: 10px; line-height: 1.6; }
+  .access-section { margin-top: 40px; padding: 30px 0 0; border-top: 1px solid #e3e1cf; text-align: left; }
+  .access-section h2 { margin: 9px 0 7px; color: #4b5e43; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(24px, 5vw, 32px); }
+  .access-form { display: grid; gap: 16px; }
+  .data-sharing-choice { margin: 0; padding: 14px; border: 1px solid #d5d9bb; border-radius: 12px; }
+  .data-sharing-choice legend { padding: 0 5px; color: #58664f; font-size: 11px; font-weight: 700; }
+  .data-sharing-choice > p { margin: 0 0 12px; color: #78816c; font-size: 10px; line-height: 1.55; }
+  .choice-options { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+  .choice-options label { display: flex; align-items: center; gap: 6px; color: #58664f; font-size: 11px; }
+  .privacy-consent { display: flex; align-items: flex-start; gap: 9px; color: #78816c; font-size: 10px; line-height: 1.6; }
+  .privacy-consent input { margin-top: 2px; accent-color: #68815c; }
   .sign-off {
     margin: 28px 0 0;
     color: #78816c;
@@ -266,6 +333,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .download-panel { grid-template-columns: auto minmax(0, 1fr); }
     .download-cta { grid-column: 2; justify-self: start; }
     .feedback-fields { grid-template-columns: 1fr; }
+    .choice-options { flex-direction: column; gap: 9px; }
     .feedback-submit { width: 100%; }
     .sparkle-one { left: 7%; }
     .cloud-one { right: 5%; }
@@ -305,6 +373,44 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       } catch {
         feedbackStatus.dataset.state = 'error';
         feedbackStatus.textContent = 'We could not send your note right now. Please try again in a little while.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+
+  const accessForm = document.querySelector<HTMLFormElement>('[data-access-form]');
+  const accessStatus = document.querySelector<HTMLElement>('[data-access-status]');
+
+  if (accessForm && accessStatus) {
+    const startedAt = accessForm.elements.namedItem('startedAt');
+    if (startedAt instanceof HTMLInputElement) startedAt.value = String(Date.now());
+
+    accessForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submit = accessForm.querySelector<HTMLButtonElement>('.feedback-submit');
+      if (!submit) return;
+
+      submit.disabled = true;
+      accessStatus.dataset.state = '';
+      accessStatus.textContent = 'Sending your request…';
+
+      try {
+        const formData = new FormData(accessForm);
+        const response = await fetch('/api/unlicensed-wizards-feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(formData.entries()))
+        });
+
+        if (!response.ok) throw new Error('Request could not be sent.');
+        accessForm.reset();
+        const resetStartedAt = accessForm.elements.namedItem('startedAt');
+        if (resetStartedAt instanceof HTMLInputElement) resetStartedAt.value = String(Date.now());
+        accessStatus.textContent = 'Request received! I’ll review it and email you about the playtest.';
+      } catch {
+        accessStatus.dataset.state = 'error';
+        accessStatus.textContent = 'We could not send your request right now. Please try again later.';
       } finally {
         submit.disabled = false;
       }

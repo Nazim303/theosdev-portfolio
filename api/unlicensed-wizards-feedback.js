@@ -101,7 +101,7 @@ export default async function handler(request, response) {
     return respond(response, 400, { error: 'Invalid request body.' });
   }
 
-  const { name, email, message, website, startedAt } = body;
+  const { type, name, email, message, website, startedAt } = body;
 
   if (asString(website)) {
     return respond(response, 200, { ok: true });
@@ -114,14 +114,89 @@ export default async function handler(request, response) {
 
   const safeName = cleanText(asString(name)).slice(0, 100);
   const safeEmail = asString(email).slice(0, 254);
-  const safeMessage = cleanText(asString(message));
+  const requestType = asString(type) || 'feedback';
+  let subject;
+  let emailText;
+  let replyTo;
 
-  if (safeMessage.length < 10 || safeMessage.length > 5000) {
-    return respond(response, 400, { error: 'Feedback must be between 10 and 5000 characters.' });
-  }
+  if (requestType === 'access-request') {
+    const nickname = cleanText(asString(body.nickname)).slice(0, 80);
+    const ageText = asString(body.age);
+    const age = Number(ageText);
+    const dataSharing = asString(body.dataSharing);
+    const availability = cleanText(asString(body.availability)).slice(0, 1000);
+    const partySizeText = asString(body.partySize);
+    const partySize = Number(partySizeText);
+    const friendNicknames = cleanText(asString(body.friendNicknames)).slice(0, 500);
+    const consent = asString(body.privacyConsent);
 
-  if (safeEmail && !isValidEmail(safeEmail)) {
-    return respond(response, 400, { error: 'Enter a valid email address or leave it empty.' });
+    if (!safeEmail || !isValidEmail(safeEmail)) {
+      return respond(response, 400, { error: 'Enter a valid email address.' });
+    }
+
+    if (!nickname || nickname.length > 80) {
+      return respond(response, 400, { error: 'Enter a nickname (up to 80 characters).' });
+    }
+
+    if (!/^\d{1,3}$/.test(ageText) || !Number.isInteger(age) || age < 1 || age > 120) {
+      return respond(response, 400, { error: 'Enter a valid age.' });
+    }
+
+    if (!['yes', 'no', 'unsure'].includes(dataSharing)) {
+      return respond(response, 400, { error: 'Choose a data-sharing preference.' });
+    }
+
+    if (availability.length < 3) {
+      return respond(response, 400, { error: 'Add the dates or times you are available.' });
+    }
+
+    if (!/^\d{1,2}$/.test(partySizeText) || !Number.isInteger(partySize) || partySize < 1 || partySize > 20) {
+      return respond(response, 400, { error: 'Enter a group size from 1 to 20.' });
+    }
+
+    if (consent !== 'yes') {
+      return respond(response, 400, { error: 'Consent is required to send this request.' });
+    }
+
+    subject = 'UnlicensedWizards Playtest Access Request';
+    replyTo = safeEmail;
+    emailText = [
+      'New UnlicensedWizards playtest access request',
+      '',
+      `Nickname: ${nickname}`,
+      `Age: ${age}`,
+      `Email: ${safeEmail}`,
+      `Plans to choose anonymous data sharing in-game: ${dataSharing}`,
+      `Availability (time zone as provided): ${availability}`,
+      `Preferred group size (including requester): ${partySize}`,
+      `Friends' nicknames: ${friendNicknames || 'Not provided'}`,
+      '',
+      'The data-sharing preference is for planning only; the in-game choice remains authoritative.'
+    ].join('\n');
+  } else if (requestType === 'feedback') {
+    const safeMessage = cleanText(asString(message));
+
+    if (safeMessage.length < 10 || safeMessage.length > 5000) {
+      return respond(response, 400, { error: 'Feedback must be between 10 and 5000 characters.' });
+    }
+
+    if (safeEmail && !isValidEmail(safeEmail)) {
+      return respond(response, 400, { error: 'Enter a valid email address or leave it empty.' });
+    }
+
+    subject = 'UnlicensedWizards Playtest Feedback';
+    replyTo = safeEmail || undefined;
+    emailText = [
+      'New UnlicensedWizards playtest feedback',
+      '',
+      `Name: ${safeName || 'Not provided'}`,
+      `Reply email: ${safeEmail || 'Not provided'}`,
+      '',
+      'Feedback:',
+      safeMessage
+    ].join('\n');
+  } else {
+    return respond(response, 400, { error: 'Unknown submission type.' });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -130,16 +205,6 @@ export default async function handler(request, response) {
     console.error('UnlicensedWizards feedback mail is not configured.');
     return respond(response, 503, { error: 'Feedback email is not configured yet.' });
   }
-
-  const lines = [
-    'New UnlicensedWizards playtest feedback',
-    '',
-    `Name: ${safeName || 'Not provided'}`,
-    `Reply email: ${safeEmail || 'Not provided'}`,
-    '',
-    'Feedback:',
-    safeMessage
-  ];
 
   try {
     const mailResponse = await fetch('https://api.resend.com/emails', {
@@ -151,9 +216,9 @@ export default async function handler(request, response) {
       body: JSON.stringify({
         from: sender,
         to: [feedbackRecipient],
-        reply_to: safeEmail || undefined,
-        subject: 'UnlicensedWizards Playtest Feedback',
-        text: lines.join('\n')
+        reply_to: replyTo,
+        subject,
+        text: emailText
       }),
       signal: AbortSignal.timeout(10000)
     });
