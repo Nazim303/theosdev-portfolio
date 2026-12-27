@@ -195,6 +195,64 @@ export default async function handler(request, response) {
       'Feedback:',
       safeMessage
     ].join('\n');
+  } else if (requestType === 'collect-for-what-feedback') {
+    const safeMessage = cleanText(asString(message));
+    const feedbackType = asString(body.feedbackType);
+    const playerCount = asString(body.playerCount);
+    const allowedFeedbackTypes = [
+      'General Feedback',
+      'Bug Report',
+      'Multiplayer Issue',
+      'Game Balance',
+      'Feature Suggestion',
+      'Something Weird Happened',
+      'Genel geri bildirim',
+      'Hata bildirimi',
+      'Çok oyunculu sorun',
+      'Oyun dengesi',
+      'Özellik önerisi',
+      'Tuhaf bir şey oldu'
+    ];
+    const allowedPlayerCounts = [
+      'Solo',
+      '2 Players',
+      '3 Players',
+      '4 Players',
+      'Tek kişi',
+      '2 oyuncu',
+      '3 oyuncu',
+      '4 oyuncu'
+    ];
+
+    if (safeMessage.length < 10 || safeMessage.length > 5000) {
+      return respond(response, 400, { error: 'Feedback must be between 10 and 5000 characters.' });
+    }
+
+    if (safeEmail && !isValidEmail(safeEmail)) {
+      return respond(response, 400, { error: 'Enter a valid email address or leave it empty.' });
+    }
+
+    if (feedbackType && !allowedFeedbackTypes.includes(feedbackType)) {
+      return respond(response, 400, { error: 'Choose a valid feedback type.' });
+    }
+
+    if (playerCount && !allowedPlayerCounts.includes(playerCount)) {
+      return respond(response, 400, { error: 'Choose a valid player count.' });
+    }
+
+    subject = 'COLLECT FOR WHAT Playtest Feedback';
+    replyTo = safeEmail || undefined;
+    emailText = [
+      'New COLLECT FOR WHAT playtest feedback',
+      '',
+      `Name: ${safeName || 'Not provided'}`,
+      `Reply email: ${safeEmail || 'Not provided'}`,
+      `Number of players: ${playerCount || 'Not provided'}`,
+      `Feedback type: ${feedbackType || 'Not provided'}`,
+      '',
+      'Feedback:',
+      safeMessage
+    ].join('\n');
   } else {
     return respond(response, 400, { error: 'Unknown submission type.' });
   }

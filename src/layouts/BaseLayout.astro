@@ -7,6 +7,7 @@ interface Props {
   lang?: 'tr' | 'en';
   currentPath?: string;
   noIndex?: boolean;
+  bodyClass?: string;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   lang = 'en',
   currentPath = Astro.url.pathname,
   noIndex = false,
+  bodyClass = '',
 } = Astro.props;
 
 const isEnglish = lang === 'en';
@@ -50,7 +52,7 @@ const englishPath = isEnglish
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body>
+  <body class={bodyClass}>
     <header class="site-header">
       <a class="site-brand" href={homePath}>TheosDev</a>
       <nav class="site-nav" aria-label={isEnglish ? 'Primary navigation' : 'Ana navigasyon'}>
